@@ -101,7 +101,9 @@ Three.js chunks are read from `node_modules/three`, so install your packages fir
 
 ## Privacy
 
-Shaders are compiled and drawn on your computer. The plugin makes no network requests and collects no telemetry.
+Shaders are compiled and drawn on your computer. The plugin itself makes no network requests and sends no telemetry.
+
+If the plugin crashes or freezes the IDE, the IDE can send an error report (stack trace or thread dumps, OS, IDE and plugin versions) to JetBrains Marketplace, where the plugin's author can read it. It is sent automatically only if you enabled automatic error reports in the IDE; otherwise the IDE asks you first.
 
 ## License
 
