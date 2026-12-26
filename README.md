@@ -124,3 +124,7 @@ Open an issue in this repository and include:
 - a small shader that shows the problem
 
 Issues are public, so please remove private code.
+
+---
+
+Also by the same author: [MDX Editor for WebStorm](https://github.com/vkomolaev/mdx-editor)
