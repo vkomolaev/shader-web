@@ -6,9 +6,9 @@ Check inline GLSL against your project's three.js version, catch missing uniform
 
 GLSL editing is free. Shader checks and live preview require a trial or a paid license.
 
-![Live preview of a fragment shader with sliders next to TypeScript code](screenshots/1-live-preview.png)
+[![Live preview of a fragment shader with sliders next to TypeScript code](screenshots/1-live-preview.png)](https://youtu.be/wEu_tB1iXi8)
 
-*Live preview: move the sliders and the picture changes next to your code.*
+*Live preview: move the sliders and the picture changes next to your code. [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8).*
 
 ## Features
 
