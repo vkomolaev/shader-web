@@ -1,0 +1,126 @@
+# Shader Web for WebStorm
+
+Catch WebGL shader errors in WebStorm before you switch to the browser.
+
+Check inline GLSL against your project's three.js version, catch missing uniforms, and preview fragment shaders beside your code.
+
+GLSL editing is free. Shader checks and live preview require a trial or a paid license.
+
+![Live preview of a fragment shader with sliders next to TypeScript code](screenshots/1-live-preview.png)
+
+*Live preview: move the sliders and the picture changes next to your code.*
+
+## Features
+
+- **WebGL errors in the editor:** vertex and fragment shaders are compiled and linked in the IDE's built-in Chromium browser, in shader files and inside JavaScript, TypeScript, JSX, TSX, Vue and HTML.
+- **three.js and React Three Fiber:** `ShaderMaterial` is checked with the `three` version from your `node_modules`, including `defines` and `glslVersion`.
+- **`#include`:** three.js chunks, project files and packages such as `lygia`, with navigation and the included code on hover.
+- **Uniform links:** go between a GLSL `uniform` and `uniforms: { … }` in JS/TS, and see a warning when the material does not set it.
+- **Live preview:** the fragment shader next to your code, with sliders, checkboxes and RGB controls. Previews Shadertoy-style `mainImage` shaders too. See [what the preview shows](#why-does-the-preview-look-different-from-my-scene).
+
+![A warning about a uniform that the material does not set](screenshots/4-uniform-typo.png)
+
+*A typo: the material sets `uSpeed`, the shader reads `uSped`.*
+
+![A WebGL error underlined inside a glsl string](screenshots/2-webgl-error.png)
+
+*A WebGL error inside a `/* glsl */` string.*
+
+<details>
+<summary>See three.js chunks and a Shadertoy shader</summary>
+
+![Completion of three.js chunk names and the code of a chunk](screenshots/3-three-chunks.png)
+
+*Names of three.js chunks after `#include <` and the code of a chunk.*
+
+![A Shadertoy-style shader with its preview](screenshots/5-shadertoy.png)
+
+*A Shadertoy-style `mainImage` shader that follows the mouse.*
+
+</details>
+
+## Requirements
+
+- WebStorm 2026.3, or another JetBrains IDE 2026.3+ with the JavaScript plugin (except Rider).
+- For checks and preview: the **Web Browser (JCEF)** plugin enabled and a GPU with WebGL.
+- Tested on macOS and Windows. Not yet tested on Linux.
+- Other GLSL plugins must be disabled: they cannot run together with Shader Web.
+
+## Getting started
+
+1. In **Settings | Plugins**, disable other GLSL plugins if you have them.
+2. Open the **Marketplace** tab, install **Shader Web** and restart the IDE.
+3. Run **Tools | Check WebGL Support**. The report should start with `OK`. This works without a license.
+4. Open a shader file, or mark a shader in your code with `/* glsl */`:
+
+   ```ts
+   const fragment = /* glsl */ `
+     precision highp float;
+     void main() {
+       gl_FragColor = vec4(1.0, 0.5, 0.2, 1.0);
+     }
+   `;
+   ```
+
+5. To enable shader checks and live preview, click **Activate…** in the notification that appears, then start a free trial or activate your license.
+6. Right-click inside a fragment shader and choose **Preview Shader**.
+
+**Already have another GLSL plugin and see a conflict?** Disable the other one, make sure Shader Web is enabled, and restart the IDE.
+
+## FAQ
+
+### My shader is not highlighted
+
+Put `/* glsl */` before the string, use the `glsl` tag, or add `// language=GLSL` on the line above. Shaders in three.js and React Three Fiber materials are found without a mark.
+
+### There are no errors in a broken shader
+
+Hover the start of the shader or the `${…}` expression. If it says **Not checked**, the reason is there: for example, the value of a `define` or of `${…}` is unknown, or the code depends on the three.js scene.
+
+Checks need a license or an active trial.
+
+### "Shader checking is unavailable"
+
+The IDE browser did not start or WebGL does not work in it. Run **Tools | Check WebGL Support** and attach the report to your issue.
+
+If there is no such command in **Tools**, enable **Web Browser (JCEF)** in **Settings | Plugins** and restart the IDE.
+
+### Why does the preview look different from my scene?
+
+The preview draws only the fragment shader on a flat rectangle, not your three.js scene:
+
+- Your vertex shader, geometry, lights and camera are not used. `vUv` goes from 0 to 1 across the picture.
+- Every `sampler2D` shows a checkerboard instead of your texture, including Shadertoy channels.
+- Uniform values are not read from the material. Set them with the controls under the picture.
+- Time, resolution and mouse are filled in for names like `uTime`, `u_resolution` and `iMouse`.
+- Shadertoy buffers and multipass shaders are not supported.
+
+### An `#include` is not found
+
+Three.js chunks are read from `node_modules/three`, so install your packages first. Paths are searched next to the shader and then in `node_modules`. Path aliases from `tsconfig.json` or Vite are not read.
+
+## Privacy
+
+Shaders are compiled and drawn on your computer. The plugin makes no network requests and collects no telemetry.
+
+## License
+
+Shader Web is free to install. Some features need a paid license:
+
+- **Free:** highlighting, comments, bracket matching, completion of built-in and local names, documentation, go to declaration, live templates and **Check WebGL Support**
+- **Paid:** WebGL errors and quick fixes, three.js checks and names, `#include`, uniform links, live preview and Shadertoy support
+
+The plugin is covered by its [End User License Agreement](EULA.md).
+
+## Report a problem
+
+This repository is for documentation and bug reports. It does not contain the plugin's source code.
+
+Open an issue in this repository and include:
+
+- your IDE and plugin versions
+- the report from **Tools | Check WebGL Support**
+- your three.js version, if you use it
+- a small shader that shows the problem
+
+Issues are public, so please remove private code.
