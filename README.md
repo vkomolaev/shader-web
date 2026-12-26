@@ -10,6 +10,9 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 
 *Live preview: move the sliders and the picture changes next to your code. [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8).*
 
+> [!NOTE]
+> This repository is for documentation and bug reports. It does not contain the plugin's source code. Found a bug? [Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose).
+
 ## Features
 
 - **WebGL errors in the editor:** vertex and fragment shaders are compiled and linked in the IDE's built-in Chromium browser, in shader files and inside JavaScript, TypeScript, JSX, TSX, Vue and HTML.
@@ -44,7 +47,9 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 - WebStorm 2026.3, or another JetBrains IDE 2026.3+ with the JavaScript plugin (except Rider).
 - For checks and preview: the **Web Browser (JCEF)** plugin enabled and a GPU with WebGL.
 - Tested on macOS and Windows. Not yet tested on Linux.
-- Other GLSL plugins must be disabled: they cannot run together with Shader Web.
+
+> [!IMPORTANT]
+> Disable other GLSL plugins first: they cannot run together with Shader Web.
 
 ## Getting started
 
@@ -71,7 +76,18 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 
 ### My shader is not highlighted
 
-Put `/* glsl */` before the string, use the `glsl` tag, or add `// language=GLSL` on the line above. Shaders in three.js and React Three Fiber materials are found without a mark.
+Mark the string in any of these ways:
+
+```ts
+const a = /* glsl */ `void main() {}`;
+
+const b = glsl`void main() {}`;
+
+// language=GLSL
+const c = `void main() {}`;
+```
+
+Shaders in three.js and React Three Fiber materials are found without a mark.
 
 ### There are no errors in a broken shader
 
@@ -92,8 +108,20 @@ The preview draws only the fragment shader on a flat rectangle, not your three.j
 - Your vertex shader, geometry, lights and camera are not used. `vUv` goes from 0 to 1 across the picture.
 - Every `sampler2D` shows a checkerboard instead of your texture, including Shadertoy channels.
 - Uniform values are not read from the material. Set them with the controls under the picture.
-- Time, resolution and mouse are filled in for names like `uTime`, `u_resolution` and `iMouse`.
+- Time, resolution and mouse are [filled in by name](#which-uniforms-does-the-preview-fill-in).
 - Shadertoy buffers and multipass shaders are not supported.
+
+### Which uniforms does the preview fill in?
+
+Both the name and the type must match:
+
+| Value | Names | Types |
+| --- | --- | --- |
+| Time in seconds | `time`, `uTime`, `u_time`, `iTime` | `float` |
+| Picture size in pixels | `resolution`, `uResolution`, `u_resolution`, `iResolution` | `vec2`, `vec3` |
+| Mouse position in pixels | `mouse`, `uMouse`, `u_mouse`, `iMouse` | `vec2`, `vec4` (as in Shadertoy) |
+
+The Shadertoy uniforms `iTimeDelta`, `iFrame`, `iFrameRate`, `iDate`, `iSampleRate`, `iChannelTime` and `iChannelResolution` are filled in too.
 
 ### An `#include` is not found
 
@@ -109,16 +137,22 @@ If the plugin crashes or freezes the IDE, the IDE can send an error report (stac
 
 Shader Web is free to install. Some features need a paid license:
 
-- **Free:** highlighting, comments, bracket matching, completion of built-in and local names, documentation, go to declaration, live templates and **Check WebGL Support**
-- **Paid:** WebGL errors and quick fixes, three.js checks and names, `#include`, uniform links, live preview and Shadertoy support
+| Feature | Free | Paid |
+| --- | :-: | :-: |
+| Highlighting, comments and bracket matching | ✓ | ✓ |
+| Completion of built-in and local names, documentation, go to declaration | ✓ | ✓ |
+| Live templates | ✓ | ✓ |
+| **Check WebGL Support** | ✓ | ✓ |
+| WebGL errors and quick fixes | – | ✓ |
+| three.js checks and names, `#include` | – | ✓ |
+| Uniform links | – | ✓ |
+| Live preview and Shadertoy support | – | ✓ |
 
 The plugin is covered by its [End User License Agreement](EULA.md).
 
 ## Report a problem
 
-This repository is for documentation and bug reports. It does not contain the plugin's source code.
-
-Open an issue in this repository and include:
+[Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose) and include:
 
 - your IDE and plugin versions
 - the report from **Tools | Check WebGL Support**
