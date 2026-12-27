@@ -1,8 +1,8 @@
 # Shader Web for WebStorm
 
-Catch WebGL shader errors in WebStorm before you switch to the browser.
+GLSL editor with live preview for WebStorm and three.js. Tweak uniforms with sliders and RGB controls.
 
-Check inline GLSL against your project's three.js version, catch missing uniforms, and preview fragment shaders beside your code.
+Works in `.glsl` files and inline JS, TS, JSX, TSX, Vue, and HTML shaders, and checks them against your project's three.js version with real Chromium WebGL.
 
 GLSL editing is free. Shader checks and live preview require a trial or a paid license.
 
@@ -15,11 +15,11 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 
 ## Features
 
+- **Live preview:** the fragment shader next to your code, with sliders, checkboxes and RGB controls. Previews Shadertoy-style `mainImage` shaders too. See [what the preview shows](#why-does-the-preview-look-different-from-my-scene).
 - **WebGL errors in the editor:** vertex and fragment shaders are compiled and linked in the IDE's built-in Chromium browser, in shader files and inside JavaScript, TypeScript, JSX, TSX, Vue and HTML.
 - **three.js and React Three Fiber:** `ShaderMaterial` is checked with the `three` version from your `node_modules`, including `defines` and `glslVersion`.
 - **`#include`:** three.js chunks, project files and packages such as `lygia`, with navigation and the included code on hover.
 - **Uniform links:** go between a GLSL `uniform` and `uniforms: { … }` in JS/TS, and see a warning when the material does not set it.
-- **Live preview:** the fragment shader next to your code, with sliders, checkboxes and RGB controls. Previews Shadertoy-style `mainImage` shaders too. See [what the preview shows](#why-does-the-preview-look-different-from-my-scene).
 
 ![A warning about a uniform that the material does not set](screenshots/4-uniform-typo.png)
 
