@@ -6,6 +6,8 @@ Works in `.glsl` files and inline JS, TS, JSX, TSX, Vue, and HTML shaders, and c
 
 GLSL editing is free. Shader checks and live preview require a trial or a paid license.
 
+**[Install from JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37828-shader-web)**
+
 [![Live preview of a fragment shader with sliders next to TypeScript code](screenshots/1-live-preview.png)](https://youtu.be/wEu_tB1iXi8)
 
 *Live preview: move the sliders and the picture changes next to your code. [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8).*
@@ -54,7 +56,7 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 ## Getting started
 
 1. In **Settings | Plugins**, disable other GLSL plugins if you have them.
-2. Open the **Marketplace** tab, install **Shader Web** and restart the IDE.
+2. Install [Shader Web](https://plugins.jetbrains.com/plugin/37828-shader-web) from the **Marketplace** tab and restart the IDE.
 3. Run **Tools | Check WebGL Support**. The report should start with `OK`. This works without a license.
 4. Open a shader file, or mark a shader in your code with `/* glsl */`:
 
