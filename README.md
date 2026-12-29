@@ -1,6 +1,6 @@
 # Shader Web for WebStorm
 
-GLSL editor with live preview for WebStorm and three.js. Tweak uniforms with sliders and RGB controls.
+GLSL editor with one-click ▶ live preview for WebStorm and three.js, with the uniform values from your material.
 
 Works in `.glsl` files and inline JS, TS, JSX, TSX, Vue, and HTML shaders, and checks them against your project's three.js version with real Chromium WebGL.
 
@@ -8,16 +8,18 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 
 **[Install from JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37828-shader-web)**
 
-[![Live preview of a fragment shader with sliders next to TypeScript code](screenshots/1-live-preview.png)](https://youtu.be/wEu_tB1iXi8)
+[![The run icon next to main and the live preview beside TypeScript code](screenshots/1-live-preview.png)](https://youtu.be/wEu_tB1iXi8)
 
-*Live preview: move the sliders and the picture changes next to your code. [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8).*
+*Click ▶ next to `main`, then move the sliders: the picture changes next to your code. [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8) (recorded in 1.0).*
+
+**What's new in 1.1:** ▶ next to your shader, values from the material, the IDE color picker, your own images for `sampler2D`, and pause and reset. [See what's new with screenshots](WHATS_NEW.md).
 
 > [!NOTE]
 > This repository is for documentation and bug reports. It does not contain the plugin's source code. Found a bug? [Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose).
 
 ## Features
 
-- **Live preview:** the fragment shader next to your code, with sliders, checkboxes and RGB controls. Previews Shadertoy-style `mainImage` shaders too. See [what the preview shows](#why-does-the-preview-look-different-from-my-scene).
+- **Live preview:** click ▶ next to `main` to see the fragment shader next to your code, with sliders, checkboxes, a color picker and your own textures. The controls start from the values in your material. Previews Shadertoy-style `mainImage` shaders too. See [what the preview shows](#why-does-the-preview-look-different-from-my-scene).
 - **WebGL errors in the editor:** vertex and fragment shaders are compiled and linked in the IDE's built-in Chromium browser, in shader files and inside JavaScript, TypeScript, JSX, TSX, Vue and HTML.
 - **three.js and React Three Fiber:** `ShaderMaterial` is checked with the `three` version from your `node_modules`, including `defines` and `glslVersion`.
 - **`#include`:** three.js chunks, project files and packages such as `lygia`, with navigation and the included code on hover.
@@ -69,8 +71,8 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
    `;
    ```
 
-5. To enable shader checks and live preview, click **Activate…** in the notification that appears, then start a free trial or activate your license.
-6. Right-click inside a fragment shader and choose **Preview Shader**.
+5. To enable shader checks and live preview, click **Start trial or activate…** in the notification that appears, then start a free trial or activate your license.
+6. Click ▶ next to `main` in a fragment shader, or right-click inside it and choose **Preview Shader**.
 
 **Already have another GLSL plugin and see a conflict?** Disable the other one, make sure Shader Web is enabled, and restart the IDE.
 
@@ -108,8 +110,8 @@ If there is no such command in **Tools**, enable **Web Browser (JCEF)** in **Set
 The preview draws only the fragment shader on a flat rectangle, not your three.js scene:
 
 - Your vertex shader, geometry, lights and camera are not used. `vUv` goes from 0 to 1 across the picture.
-- Every `sampler2D` shows a checkerboard instead of your texture, including Shadertoy channels.
-- Uniform values are not read from the material. Set them with the controls under the picture.
+- Every `sampler2D`, including Shadertoy channels, shows a checkerboard until you click **Choose image…** and pick a file.
+- Uniform values are read from the material only when they are written there directly: numbers, booleans, arrays, vectors and `Color`. Values computed at runtime start from defaults. Change them with the controls under the picture.
 - Time, resolution and mouse are [filled in by name](#which-uniforms-does-the-preview-fill-in).
 - Shadertoy buffers and multipass shaders are not supported.
 
