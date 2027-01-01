@@ -15,7 +15,7 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 **What's new in 1.1:** ▶ next to your shader, values from the material, the IDE color picker, your own images for `sampler2D`, and pause and reset. [See what's new with screenshots](WHATS_NEW.md).
 
 > [!NOTE]
-> This repository is for documentation and bug reports. It does not contain the plugin's source code. Found a bug? [Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose).
+> This repository is for documentation and bug reports. It does not contain the plugin's source code. Found a bug or have an idea? [Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose).
 
 ## Features
 
@@ -34,7 +34,15 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 *A WebGL error inside a `/* glsl */` string.*
 
 <details>
-<summary>See three.js chunks and a Shadertoy shader</summary>
+<summary>See more screenshots</summary>
+
+![The IDE color picker opened from a color swatch](screenshots/7-color-picker.png)
+
+*The IDE color picker for a color uniform.*
+
+![An image from disk used as a texture in the preview](screenshots/6-own-image.png)
+
+*Your own image for a `sampler2D`.*
 
 ![Completion of three.js chunk names and the code of a chunk](screenshots/3-three-chunks.png)
 
@@ -60,16 +68,38 @@ GLSL editing is free. Shader checks and live preview require a trial or a paid l
 1. In **Settings | Plugins**, disable other GLSL plugins if you have them.
 2. Install [Shader Web](https://plugins.jetbrains.com/plugin/37828-shader-web) from the **Marketplace** tab and restart the IDE.
 3. Run **Tools | Check WebGL Support**. The report should start with `OK`. This works without a license.
-4. Open a shader file, or mark a shader in your code with `/* glsl */`:
+4. Open a shader file or a three.js material, for example this one:
 
    ```ts
-   const fragment = /* glsl */ `
-     precision highp float;
-     void main() {
-       gl_FragColor = vec4(1.0, 0.5, 0.2, 1.0);
-     }
-   `;
+   import { Color, ShaderMaterial } from 'three';
+
+   const material = new ShaderMaterial({
+     uniforms: {
+       uTime: { value: 0 },
+       uSpeed: { value: 1.5 },
+       uColor: { value: new Color('#ff8a3d') },
+     },
+     vertexShader: /* glsl */ `
+       varying vec2 vUv;
+       void main() {
+         vUv = uv;
+         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+       }
+     `,
+     fragmentShader: /* glsl */ `
+       uniform float uTime;
+       uniform float uSpeed;
+       uniform vec3 uColor;
+       varying vec2 vUv;
+       void main() {
+         float wave = 0.5 + 0.5 * sin(vUv.x * 12.0 + uTime * uSpeed);
+         gl_FragColor = vec4(uColor * wave, 1.0);
+       }
+     `,
+   });
    ```
+
+   The preview takes `uSpeed` and `uColor` from the material and runs `uTime` by itself.
 
 5. To enable shader checks and live preview, click **Start trial or activate…** in the notification that appears, then start a free trial or activate your license.
 6. Click ▶ next to `main` in a fragment shader, or right-click inside it and choose **Preview Shader**.
@@ -154,9 +184,9 @@ Shader Web is free to install. Some features need a paid license:
 
 The plugin is covered by its [End User License Agreement](EULA.md).
 
-## Report a problem
+## Report a problem or suggest an idea
 
-[Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose) and include:
+[Open an issue](https://github.com/vkomolaev/shader-web/issues/new/choose). For a bug, include:
 
 - your IDE and plugin versions
 - the report from **Tools | Check WebGL Support**

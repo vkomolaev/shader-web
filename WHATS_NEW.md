@@ -53,4 +53,4 @@ First release: GLSL ES 1.00 and 3.00 editing, Chromium WebGL errors in the edito
 
 ---
 
-[Install from JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37828-shader-web) · [Report a problem or suggest an idea](https://github.com/vkomolaev/shader-web/issues)
+[Install from JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37828-shader-web) · [Watch the 25-second video](https://youtu.be/wEu_tB1iXi8) · [Report a problem or suggest an idea](https://github.com/vkomolaev/shader-web/issues/new/choose)
