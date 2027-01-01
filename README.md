@@ -167,4 +167,4 @@ Issues are public, so please remove private code.
 
 ---
 
-Also by the same author: [MDX Editor for WebStorm](https://github.com/vkomolaev/mdx-editor)
+Also by the same author: [WGSL Lab](https://github.com/vkomolaev/wgsl-lab) · [SkSL Lab](https://github.com/vkomolaev/sksl-lab) · [MDX Editor for WebStorm](https://github.com/vkomolaev/mdx-editor)
