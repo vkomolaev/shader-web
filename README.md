@@ -195,6 +195,11 @@ The plugin is covered by its [End User License Agreement](EULA.md).
 
 Issues are public, so please remove private code.
 
----
+## More shader plugins
 
-Also by the same author: [WGSL Lab](https://github.com/vkomolaev/wgsl-lab) · [SkSL Lab](https://github.com/vkomolaev/sksl-lab) · [MDX Editor for WebStorm](https://github.com/vkomolaev/mdx-editor)
+Working with other shaders too? See the other plugins by the same author:
+
+- **[WGSL Lab](https://github.com/vkomolaev/wgsl-lab)**: WGSL fragment and compute shaders for WebGPU
+- **[SkSL Lab](https://github.com/vkomolaev/sksl-lab)**: AGSL and SkSL for Jetpack Compose and React Native Skia
+
+For MDX files, there is also [MDX Editor for WebStorm](https://github.com/vkomolaev/mdx-editor).
